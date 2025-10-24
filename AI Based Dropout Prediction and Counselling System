@@ -1,0 +1,2225 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced AI Dropout Prediction System</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        .hidden { display: none !important; }
+        .loading { opacity: 0.5; pointer-events: none; }
+        .risk-high { background: linear-gradient(135deg, #fee2e2, #fecaca); border-left: 4px solid #dc2626; }
+        .risk-medium { background: linear-gradient(135deg, #fef3c7, #fde68a); border-left: 4px solid #d97706; }
+        .risk-low { background: linear-gradient(135deg, #dcfce7, #bbf7d0); border-left: 4px solid #16a34a; }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .progress-bar { transition: width 0.5s ease-in-out; }
+        .notification { animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        .modal-backdrop { backdrop-filter: blur(4px); }
+        .tab-active { border-bottom: 3px solid #3b82f6; background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+        .stats-card { background: linear-gradient(135deg, #f8fafc, #e2e8f0); }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="min-h-full bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 font-sans">
+  <div class="container mx-auto px-4 py-6 max-w-7xl"><!-- Advanced Header -->
+   <header class="text-center mb-8 bg-white rounded-xl shadow-lg p-6">
+    <div class="flex items-center justify-center mb-4">
+     <div class="w-12 h-12 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full flex items-center justify-center mr-4">
+      <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+      </svg>
+     </div>
+     <div>
+      <h1 id="system-title" class="text-4xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Advanced AI Dropout Prediction System</h1>
+      <p id="institution-name" class="text-lg text-gray-600 mt-1">Educational Excellence Institute</p>
+     </div>
+    </div>
+    <p class="text-gray-500">Academic Year: <span id="academic-year" class="font-semibold">2025-2026</span></p>
+    <div class="flex justify-center gap-2 mt-4"><span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">AI-Powered Analytics</span> <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium">Real-time Monitoring</span> <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm font-medium">Predictive Insights</span>
+    </div>
+   </header><!-- Panel Selection with Enhanced UI -->
+   <div class="flex justify-center gap-6 mb-8"><button id="teacher-panel-btn" class="group relative bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+     <div class="flex items-center">
+      <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+      </svg> Teacher Dashboard
+     </div></button> <button id="student-panel-btn" class="group relative bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+     <div class="flex items-center">
+      <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+      </svg> Student Portal
+     </div></button>
+   </div><!-- Advanced Teacher Panel -->
+   <div id="teacher-panel" class="hidden"><!-- Quick Stats Dashboard -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+     <div class="stats-card rounded-xl p-6 card-hover">
+      <div class="flex items-center justify-between">
+       <div>
+        <p class="text-sm font-medium text-gray-600">Total Students</p>
+        <p id="total-students" class="text-3xl font-bold text-gray-900">0</p>
+       </div>
+       <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+        </svg>
+       </div>
+      </div>
+     </div>
+     <div class="stats-card rounded-xl p-6 card-hover">
+      <div class="flex items-center justify-between">
+       <div>
+        <p class="text-sm font-medium text-gray-600">High Risk</p>
+        <p id="high-risk-count" class="text-3xl font-bold text-red-600">0</p>
+       </div>
+       <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+        <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+        </svg>
+       </div>
+      </div>
+     </div>
+     <div class="stats-card rounded-xl p-6 card-hover">
+      <div class="flex items-center justify-between">
+       <div>
+        <p class="text-sm font-medium text-gray-600">Medium Risk</p>
+        <p id="medium-risk-count" class="text-3xl font-bold text-yellow-600">0</p>
+       </div>
+       <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+        <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+       </div>
+      </div>
+     </div>
+     <div class="stats-card rounded-xl p-6 card-hover">
+      <div class="flex items-center justify-between">
+       <div>
+        <p class="text-sm font-medium text-gray-600">Low Risk</p>
+        <p id="low-risk-count" class="text-3xl font-bold text-green-600">0</p>
+       </div>
+       <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+       </div>
+      </div>
+     </div>
+    </div><!-- Enhanced Student Data Entry -->
+    <div class="bg-white rounded-xl shadow-lg p-8 mb-8 card-hover">
+     <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+      <svg class="w-6 h-6 mr-2 text-indigo-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+      </svg> Student Data Management</h2>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+      <div><label for="teacher-student-name" class="block text-sm font-medium text-gray-700 mb-2">Student Name *</label> <input type="text" id="teacher-student-name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all" placeholder="Enter full name">
+      </div>
+      <div><label for="teacher-student-id" class="block text-sm font-medium text-gray-700 mb-2">Student ID *</label> <input type="text" id="teacher-student-id" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all" placeholder="Enter student ID">
+      </div>
+      <div><label for="class-section" class="block text-sm font-medium text-gray-700 mb-2">Class &amp; Section</label> <input type="text" id="class-section" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all" placeholder="e.g., 10-A">
+      </div>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+      <div><label for="subject-name" class="block text-sm font-medium text-gray-700 mb-2">Subject *</label> <select id="subject-name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"> <option value="">Select Subject</option> <option value="PSM">PSM (Project &amp; Software Management)</option> <option value="OS">OS (Operating Systems)</option> <option value="IOT">IOT (Internet of Things)</option> <option value="CN">CN (Computer Networks)</option> <option value="SE">SE (Software Engineering)</option> <option value="CLE">CLE (Computational Logic &amp; Ethics)</option> <option value="WEB">WEB (Web Technologies)</option> <option value="OOPS">OOPS (Object Oriented Programming)</option> </select>
+      </div>
+      <div><label for="subject-marks" class="block text-sm font-medium text-gray-700 mb-2">Marks Obtained *</label> <input type="number" id="subject-marks" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all" min="0" max="100" placeholder="0-100">
+      </div>
+      <div><label for="total-marks" class="block text-sm font-medium text-gray-700 mb-2">Total Marks</label> <input type="number" id="total-marks" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all" min="0" value="100" placeholder="100">
+      </div>
+      <div><label for="attendance-status" class="block text-sm font-medium text-gray-700 mb-2">Attendance Status</label> <select id="attendance-status" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"> <option value="Present">Present</option> <option value="Absent">Absent</option> <option value="Late">Late</option> <option value="Excused">Excused</option> </select>
+      </div>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <div><label for="semester" class="block text-sm font-medium text-gray-700 mb-2">Semester</label> <select id="semester" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"> <option value="3">Semester 3</option> </select>
+      </div>
+      <div><label for="parent-contact" class="block text-sm font-medium text-gray-700 mb-2">Parent Contact</label> <input type="tel" id="parent-contact" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all" placeholder="Parent phone number">
+      </div>
+     </div>
+     <div class="mb-6"><label for="teacher-remarks" class="block text-sm font-medium text-gray-700 mb-2">Detailed Remarks</label> <textarea id="teacher-remarks" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all" rows="4" placeholder="Enter detailed observations, behavior notes, or additional comments..."></textarea>
+     </div>
+     <div class="flex gap-4"><button id="add-student-data" class="bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"> <span class="flex items-center">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+        </svg> Add/Update Student Data </span> </button> <button id="clear-form" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300"> Clear Form </button> <button id="delete-all-records" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300"> <span class="flex items-center">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+        </svg> Delete All Records </span> </button>
+     </div>
+    </div><!-- Advanced Action Tabs -->
+    <div class="bg-white rounded-xl shadow-lg p-8 mb-8 card-hover">
+     <h3 class="text-xl font-bold text-gray-800 mb-6">Advanced Analytics &amp; Reports</h3>
+     <div class="flex flex-wrap gap-2 mb-6 border-b"><button class="tab-btn tab-active px-6 py-3 font-semibold text-sm rounded-t-lg transition-all" data-tab="attendance-details"> 📊 Attendance Analytics </button> <button class="tab-btn px-6 py-3 font-semibold text-sm rounded-t-lg transition-all hover:bg-gray-100" data-tab="marks-details"> 📈 Performance Analysis </button> <button class="tab-btn px-6 py-3 font-semibold text-sm rounded-t-lg transition-all hover:bg-gray-100" data-tab="shortage-attendance"> ⚠️ Attendance Alerts </button> <button class="tab-btn px-6 py-3 font-semibold text-sm rounded-t-lg transition-all hover:bg-gray-100" data-tab="shortage-marks"> 📉 Performance Alerts </button> <button class="tab-btn px-6 py-3 font-semibold text-sm rounded-t-lg transition-all hover:bg-gray-100" data-tab="risk-analysis"> 🎯 Risk Assessment </button> <button class="tab-btn px-6 py-3 font-semibold text-sm rounded-t-lg transition-all hover:bg-gray-100" data-tab="interventions"> 💡 Interventions </button>
+     </div><!-- Tab Content Area -->
+     <div id="teacher-content-area" class="min-h-96">
+      <div class="text-center py-12 text-gray-500">
+       <svg class="w-16 h-16 mx-auto mb-4 text-gray-300" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+       </svg>
+       <p class="text-lg">Select a tab above to view detailed analytics and reports</p>
+      </div>
+     </div>
+    </div><!-- Communication Center -->
+    <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+     <h3 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+      <svg class="w-6 h-6 mr-2 text-green-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+      </svg> Communication Center</h3>
+     <div class="grid md:grid-cols-2 gap-6"><button id="send-note-btn" class="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-6 py-4 rounded-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+       <div class="flex items-center justify-center">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path>
+        </svg> Send Announcement
+       </div></button> <button id="bulk-message-btn" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-6 py-4 rounded-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+       <div class="flex items-center justify-center">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path>
+        </svg> Bulk Messaging
+       </div></button>
+     </div>
+    </div>
+   </div><!-- Enhanced Student Panel -->
+   <div id="student-panel" class="hidden">
+    <div class="bg-white rounded-xl shadow-lg p-8 mb-8 card-hover">
+     <h2 class="text-2xl font-bold text-green-800 mb-6 flex items-center">
+      <svg class="w-6 h-6 mr-2 text-green-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+      </svg> Student Portal</h2>
+     <div class="grid md:grid-cols-2 gap-6 mb-8">
+      <div><label for="student-name" class="block text-sm font-medium text-gray-700 mb-2">Your Full Name</label> <input type="text" id="student-name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all" placeholder="Enter your full name">
+      </div>
+      <div><label for="student-id" class="block text-sm font-medium text-gray-700 mb-2">Your Student ID</label> <input type="text" id="student-id" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all" placeholder="Enter your student ID">
+      </div>
+     </div>
+     <div class="flex gap-4 mb-8"><button id="view-details-btn" class="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"> <span class="flex items-center">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+        </svg> View My Academic Profile </span> </button> <button id="refresh-data-btn" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300"> <span class="flex items-center">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+        </svg> Refresh </span> </button>
+     </div><!-- Issue Reporting with Categories -->
+     <div class="bg-gradient-to-r from-orange-50 to-red-50 rounded-xl p-6 mb-8">
+      <h3 class="text-lg font-bold text-orange-800 mb-4 flex items-center">
+       <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+       </svg> Report an Issue or Concern</h3>
+      <div class="mb-4"><label for="issue-category" class="block text-sm font-medium text-gray-700 mb-2">Issue Category</label> <select id="issue-category" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all" onchange="toggleCustomIssue()"> <option value="">Select Category</option> <option value="Academic">Academic Difficulties</option> <option value="Personal">Personal Issues</option> <option value="Financial">Financial Problems</option> <option value="Health">Health Concerns</option> <option value="Family">Family Issues</option> <option value="Social">Social Problems</option> <option value="Other">Other</option> <option value="Custom">Type Your Own Issue</option> </select>
+      </div>
+      <div id="custom-issue-input" class="mb-4 hidden"><label for="custom-issue-category" class="block text-sm font-medium text-gray-700 mb-2">Custom Issue Category</label> <input type="text" id="custom-issue-category" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all" placeholder="Enter your custom issue category...">
+      </div><textarea id="student-issue" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all" rows="4" placeholder="Please describe your issue or concern in detail. The more information you provide, the better we can help you..."></textarea> <button id="submit-issue" class="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 mt-4"> <span class="flex items-center">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+        </svg> Submit Issue Report </span> </button>
+     </div>
+    </div><!-- Student Academic Profile -->
+    <div id="student-content-area" class="bg-white rounded-xl shadow-lg p-8 hidden mb-8 card-hover">
+     <div id="student-content"></div>
+    </div><!-- Enhanced Communication Sections -->
+    <div class="grid md:grid-cols-2 gap-8">
+     <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+      <h3 class="text-lg font-bold text-blue-800 mb-4 flex items-center">
+       <svg class="w-5 h-5 mr-2 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+       </svg> Personalized Suggestions</h3>
+      <div id="student-suggestions" class="space-y-3 max-h-96 overflow-y-auto">
+       <div class="text-center py-8 text-gray-500">
+        <svg class="w-12 h-12 mx-auto mb-3 text-gray-300" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+        </svg>
+        <p>No personalized suggestions yet.</p>
+        <p class="text-sm mt-1">Your teachers will provide guidance based on your academic progress.</p>
+       </div>
+      </div>
+     </div>
+     <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+      <h3 class="text-lg font-bold text-green-800 mb-4 flex items-center">
+       <svg class="w-5 h-5 mr-2 text-green-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path>
+       </svg> Announcements &amp; Updates</h3>
+      <div id="student-notes" class="space-y-3 max-h-96 overflow-y-auto">
+       <div class="text-center py-8 text-gray-500">
+        <svg class="w-12 h-12 mx-auto mb-3 text-gray-300" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path>
+        </svg>
+        <p>No announcements yet.</p>
+        <p class="text-sm mt-1">Important updates and notifications will appear here.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Enhanced Modals --> <!-- Note Modal -->
+   <div id="note-modal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden items-center justify-center z-50">
+    <div class="bg-white rounded-xl p-8 w-full max-w-2xl mx-4 shadow-2xl">
+     <h3 class="text-2xl font-bold mb-6 flex items-center">
+      <svg class="w-6 h-6 mr-2 text-green-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path>
+      </svg> Send Announcement to All Students</h3>
+     <div class="mb-4"><label for="note-category" class="block text-sm font-medium text-gray-700 mb-2">Announcement Type</label> <select id="note-category" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"> <option value="General">General Announcement</option> <option value="Academic">Academic Notice</option> <option value="Event">Event Notification</option> <option value="Holiday">Holiday Notice</option> <option value="Exam">Exam Schedule</option> <option value="Emergency">Emergency Alert</option> </select>
+     </div><textarea id="note-content" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" rows="6" placeholder="Enter your announcement here..."></textarea>
+     <div class="flex justify-end gap-4 mt-6"><button id="cancel-note" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300"> Cancel </button> <button id="send-note" class="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 shadow-lg"> Send Announcement </button>
+     </div>
+    </div>
+   </div><!-- Suggestion Modal -->
+   <div id="suggestion-modal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden items-center justify-center z-50">
+    <div class="bg-white rounded-xl p-8 w-full max-w-2xl mx-4 shadow-2xl">
+     <h3 class="text-2xl font-bold mb-6 flex items-center">
+      <svg class="w-6 h-6 mr-2 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+      </svg> Send Personalized Suggestion</h3>
+     <div class="mb-4">
+      <p class="text-gray-600">Student: <span id="suggestion-student-info" class="font-semibold"></span></p>
+     </div>
+     <div class="mb-4"><label for="suggestion-type" class="block text-sm font-medium text-gray-700 mb-2">Suggestion Type</label> <select id="suggestion-type" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"> <option value="Academic">Academic Support</option> <option value="Counseling">Counseling Referral</option> <option value="Resources">Additional Resources</option> <option value="Intervention">Intervention Plan</option> <option value="Motivation">Motivational Support</option> </select>
+     </div><textarea id="suggestion-content" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" rows="6" placeholder="Enter your personalized suggestion here..."></textarea>
+     <div class="flex justify-end gap-4 mt-6"><button id="cancel-suggestion" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300"> Cancel </button> <button id="send-suggestion" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 shadow-lg"> Send Suggestion </button>
+     </div>
+    </div>
+   </div><!-- Delete Confirmation Modal -->
+   <div id="delete-confirmation-modal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden items-center justify-center z-50">
+    <div class="bg-white rounded-xl p-8 w-full max-w-md mx-4 shadow-2xl">
+     <div class="text-center">
+      <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+       <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+       </svg>
+      </div>
+      <h3 class="text-xl font-bold text-gray-900 mb-2">Delete All Records?</h3>
+      <p class="text-gray-600 mb-6">This action will permanently delete all student records, issues, suggestions, and announcements. This cannot be undone.</p>
+      <div class="flex gap-4 justify-center"><button id="cancel-delete" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300"> Cancel </button> <button id="confirm-delete" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300"> Delete All Records </button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+        // Configuration
+        const defaultConfig = {
+            system_title: "Advanced AI Dropout Prediction System",
+            institution_name: "Educational Excellence Institute",
+            academic_year: "2025-2026"
+        };
+
+        let allData = [];
+        let currentStudentId = '';
+        let currentSuggestionTarget = null;
+
+        // Data handler
+        const dataHandler = {
+            onDataChanged(data) {
+                allData = data;
+                updateDashboardStats();
+                updateStudentSuggestions();
+                updateStudentNotes();
+                updateAnalytics();
+            }
+        };
+
+        // Initialize SDK
+        async function initializeApp() {
+            if (window.dataSdk) {
+                const result = await window.dataSdk.init(dataHandler);
+                if (!result.isOk) {
+                    console.error("Failed to initialize data SDK");
+                }
+            }
+
+            if (window.elementSdk) {
+                await window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange: async (config) => {
+                        document.getElementById('system-title').textContent = config.system_title || defaultConfig.system_title;
+                        document.getElementById('institution-name').textContent = config.institution_name || defaultConfig.institution_name;
+                        document.getElementById('academic-year').textContent = config.academic_year || defaultConfig.academic_year;
+                    },
+                    mapToCapabilities: (config) => ({
+                        recolorables: [],
+                        borderables: [],
+                        fontEditable: undefined,
+                        fontSizeable: undefined
+                    }),
+                    mapToEditPanelValues: (config) => new Map([
+                        ["system_title", config.system_title || defaultConfig.system_title],
+                        ["institution_name", config.institution_name || defaultConfig.institution_name],
+                        ["academic_year", config.academic_year || defaultConfig.academic_year]
+                    ])
+                });
+            }
+        }
+
+        // Panel switching with enhanced animations
+        document.getElementById('teacher-panel-btn').addEventListener('click', () => {
+            switchPanel('teacher-panel', 'teacher-panel-btn');
+        });
+
+        document.getElementById('student-panel-btn').addEventListener('click', () => {
+            switchPanel('student-panel', 'student-panel-btn');
+        });
+
+
+
+        function switchPanel(panelId, buttonId) {
+            // Hide all panels
+            document.querySelectorAll('[id$="-panel"]').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            
+            // Remove active state from all buttons
+            document.querySelectorAll('[id$="-panel-btn"]').forEach(btn => {
+                btn.classList.remove('scale-105');
+            });
+            
+            // Show selected panel and activate button
+            document.getElementById(panelId).classList.remove('hidden');
+            document.getElementById(buttonId).classList.add('scale-105');
+        }
+
+        // Tab functionality
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabName = btn.dataset.tab;
+                
+                // Update tab appearance
+                document.querySelectorAll('.tab-btn').forEach(t => {
+                    t.classList.remove('tab-active');
+                });
+                btn.classList.add('tab-active');
+                
+                // Show corresponding content
+                showTabContent(tabName);
+            });
+        });
+
+        function showTabContent(tabName) {
+            const contentArea = document.getElementById('teacher-content-area');
+            
+            switch(tabName) {
+                case 'attendance-details':
+                    showAttendanceAnalytics();
+                    break;
+                case 'marks-details':
+                    showPerformanceAnalysis();
+                    break;
+                case 'shortage-attendance':
+                    showAttendanceAlerts();
+                    break;
+                case 'shortage-marks':
+                    showPerformanceAlerts();
+                    break;
+                case 'risk-analysis':
+                    showRiskAssessment();
+                    break;
+                case 'interventions':
+                    showInterventions();
+                    break;
+            }
+        }
+
+        // Enhanced Teacher Panel Functions
+        document.getElementById('add-student-data').addEventListener('click', async () => {
+            const button = document.getElementById('add-student-data');
+            button.classList.add('loading');
+            button.innerHTML = '<span class="flex items-center"><svg class="animate-spin w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>Adding...</span>';
+
+            const studentName = document.getElementById('teacher-student-name').value;
+            const studentId = document.getElementById('teacher-student-id').value;
+            const classSection = document.getElementById('class-section').value;
+            const subjectName = document.getElementById('subject-name').value;
+            const marks = parseInt(document.getElementById('subject-marks').value);
+            const totalMarks = parseInt(document.getElementById('total-marks').value) || 100;
+            const attendance = document.getElementById('attendance-status').value;
+            const semester = document.getElementById('semester').value;
+            const parentContact = document.getElementById('parent-contact').value;
+            const remarks = document.getElementById('teacher-remarks').value;
+
+            if (!studentName || !studentId || !subjectName || marks === null || marks === undefined) {
+                showNotification('Please fill in all required fields', 'error');
+                resetButton(button, 'Add/Update Student Data');
+                return;
+            }
+
+            if (allData.filter(item => item.type === 'student_data').length >= 999) {
+                showNotification('Maximum limit of 999 student records reached. Please delete some records first.', 'error');
+                resetButton(button, 'Add/Update Student Data');
+                return;
+            }
+
+            const percentage = Math.round((marks / totalMarks) * 100);
+            const riskData = calculateAdvancedRisk(marks, totalMarks, attendance, studentId);
+
+            const studentData = {
+                id: `${studentId}_${subjectName}_${Date.now()}`,
+                student_name: studentName,
+                student_id: studentId,
+                class_section: classSection,
+                subjects: subjectName,
+                marks: marks,
+                total_marks: totalMarks,
+                attendance: attendance,
+                attendance_percentage: attendance === 'Present' ? 100 : 0,
+                remarks: remarks,
+                risk_level: riskData.level,
+                risk_score: riskData.score,
+                semester: semester,
+                parent_contact: parentContact,
+                type: 'student_data',
+                timestamp: new Date().toISOString(),
+                academic_year: document.getElementById('academic-year').textContent
+            };
+
+            if (window.dataSdk) {
+                const result = await window.dataSdk.create(studentData);
+                if (result.isOk) {
+                    showNotification('Student data added successfully!', 'success');
+                    clearTeacherForm();
+                } else {
+                    showNotification('Failed to add student data', 'error');
+                }
+            }
+
+            resetButton(button, 'Add/Update Student Data');
+        });
+
+        // Advanced risk calculation - Issue-focused approach
+        function calculateAdvancedRisk(marks, totalMarks, attendance, studentId) {
+            let riskScore = 0;
+            let primaryRiskFactors = [];
+            
+            // Get all issues reported by this student
+            const studentIssues = allData.filter(item => 
+                item.type === 'issue' && item.student_id === studentId
+            );
+            
+            // Issue-based risk assessment (PRIMARY - 70% weight)
+            if (studentIssues.length > 0) {
+                studentIssues.forEach(issue => {
+                    const category = issue.issue_category || 'Other';
+                    
+                    // High-risk issue categories
+                    if (['Health', 'Family', 'Financial', 'Personal'].includes(category)) {
+                        riskScore += 35;
+                        primaryRiskFactors.push(`Critical ${category.toLowerCase()} issue reported`);
+                    }
+                    // Medium-risk issue categories
+                    else if (['Academic', 'Social'].includes(category)) {
+                        riskScore += 25;
+                        primaryRiskFactors.push(`${category} difficulties reported`);
+                    }
+                    // General issues
+                    else {
+                        riskScore += 15;
+                        primaryRiskFactors.push(`General concern reported`);
+                    }
+                });
+                
+                // Multiple issues compound the risk
+                if (studentIssues.length > 2) {
+                    riskScore += 20;
+                    primaryRiskFactors.push(`Multiple issues reported (${studentIssues.length} total)`);
+                }
+            }
+            
+            // Attendance factor (20% weight) - Secondary indicator
+            if (attendance === 'Absent') {
+                riskScore += 15;
+                primaryRiskFactors.push('Frequent absences');
+            } else if (attendance === 'Late') {
+                riskScore += 8;
+                primaryRiskFactors.push('Tardiness pattern');
+            }
+            
+            // Academic performance factor (10% weight) - Tertiary indicator
+            const percentage = (marks / totalMarks) * 100;
+            if (percentage < 35) {
+                riskScore += 10;
+                primaryRiskFactors.push(`Critical academic performance (${percentage.toFixed(1)}%)`);
+            } else if (percentage < 50) {
+                riskScore += 5;
+                primaryRiskFactors.push(`Low academic performance (${percentage.toFixed(1)}%)`);
+            }
+            
+            // Determine risk level based on issue-focused scoring
+            let level;
+            if (riskScore >= 60) {
+                level = 'High';
+            } else if (riskScore >= 25) {
+                level = 'Medium';
+            } else if (studentIssues.length > 0) {
+                level = 'Medium'; // Any reported issue warrants at least medium attention
+            } else {
+                level = 'Low';
+            }
+            
+            return { 
+                level, 
+                score: riskScore, 
+                factors: primaryRiskFactors,
+                issueCount: studentIssues.length 
+            };
+        }
+
+        // Clear form function
+        document.getElementById('clear-form').addEventListener('click', () => {
+            clearTeacherForm();
+        });
+
+        // Delete all records functionality
+        document.getElementById('delete-all-records').addEventListener('click', () => {
+            document.getElementById('delete-confirmation-modal').classList.remove('hidden');
+            document.getElementById('delete-confirmation-modal').classList.add('flex');
+        });
+
+        document.getElementById('cancel-delete').addEventListener('click', () => {
+            document.getElementById('delete-confirmation-modal').classList.add('hidden');
+            document.getElementById('delete-confirmation-modal').classList.remove('flex');
+        });
+
+        document.getElementById('confirm-delete').addEventListener('click', async () => {
+            const button = document.getElementById('confirm-delete');
+            button.classList.add('loading');
+            button.innerHTML = '<span class="flex items-center"><svg class="animate-spin w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>Deleting...</span>';
+
+            if (window.dataSdk && allData.length > 0) {
+                let deletedCount = 0;
+                let failedCount = 0;
+
+                // Delete all records one by one
+                for (const record of allData) {
+                    try {
+                        const result = await window.dataSdk.delete(record);
+                        if (result.isOk) {
+                            deletedCount++;
+                        } else {
+                            failedCount++;
+                        }
+                    } catch (error) {
+                        failedCount++;
+                    }
+                }
+
+                if (failedCount === 0) {
+                    showNotification(`Successfully deleted all ${deletedCount} records!`, 'success');
+                } else {
+                    showNotification(`Deleted ${deletedCount} records. ${failedCount} failed to delete.`, 'error');
+                }
+            } else {
+                showNotification('No records to delete', 'info');
+            }
+
+            // Close modal
+            document.getElementById('delete-confirmation-modal').classList.add('hidden');
+            document.getElementById('delete-confirmation-modal').classList.remove('flex');
+            
+            // Reset button
+            button.classList.remove('loading');
+            button.textContent = 'Delete All Records';
+        });
+
+        function clearTeacherForm() {
+            document.getElementById('teacher-student-name').value = '';
+            document.getElementById('teacher-student-id').value = '';
+            document.getElementById('class-section').value = '';
+            document.getElementById('subject-name').value = '';
+            document.getElementById('subject-marks').value = '';
+            document.getElementById('total-marks').value = '100';
+            document.getElementById('attendance-status').value = 'Present';
+            document.getElementById('semester').value = '1';
+            document.getElementById('parent-contact').value = '';
+            document.getElementById('teacher-remarks').value = '';
+        }
+
+        // Enhanced analytics functions
+        function showAttendanceAnalytics() {
+            const studentData = allData.filter(item => item.type === 'student_data');
+            const attendanceStats = {};
+            
+            studentData.forEach(record => {
+                if (!attendanceStats[record.student_id]) {
+                    attendanceStats[record.student_id] = {
+                        name: record.student_name,
+                        present: 0,
+                        absent: 0,
+                        late: 0,
+                        excused: 0,
+                        total: 0
+                    };
+                }
+                attendanceStats[record.student_id][record.attendance.toLowerCase()]++;
+                attendanceStats[record.student_id].total++;
+            });
+
+            let html = `
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-blue-800 mb-4 flex items-center">
+                        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                        Comprehensive Attendance Analytics
+                    </h3>
+                    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-4 mb-6">
+                        <p class="text-blue-800 font-medium">Total Records: ${studentData.length} | Unique Students: ${Object.keys(attendanceStats).length}</p>
+                    </div>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse bg-white rounded-lg shadow-sm overflow-hidden">
+                        <thead>
+                            <tr class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+                                <th class="border border-blue-500 px-6 py-4 text-left font-semibold">Student Name</th>
+                                <th class="border border-blue-500 px-6 py-4 text-left font-semibold">Student ID</th>
+                                <th class="border border-blue-500 px-6 py-4 text-center font-semibold">Present</th>
+                                <th class="border border-blue-500 px-6 py-4 text-center font-semibold">Absent</th>
+                                <th class="border border-blue-500 px-6 py-4 text-center font-semibold">Late</th>
+                                <th class="border border-blue-500 px-6 py-4 text-center font-semibold">Excused</th>
+                                <th class="border border-blue-500 px-6 py-4 text-center font-semibold">Attendance %</th>
+                                <th class="border border-blue-500 px-6 py-4 text-center font-semibold">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            Object.keys(attendanceStats).forEach((studentId, index) => {
+                const stats = attendanceStats[studentId];
+                const attendancePercentage = Math.round((stats.present / stats.total) * 100);
+                const statusClass = attendancePercentage >= 75 ? 'text-green-600 bg-green-50' : 
+                                  attendancePercentage >= 50 ? 'text-yellow-600 bg-yellow-50' : 'text-red-600 bg-red-50';
+                const statusText = attendancePercentage >= 75 ? 'Good' : 
+                                 attendancePercentage >= 50 ? 'Warning' : 'Critical';
+                const rowClass = index % 2 === 0 ? 'bg-gray-50' : 'bg-white';
+                
+                html += `
+                    <tr class="${rowClass} hover:bg-blue-50 transition-colors">
+                        <td class="border border-gray-200 px-6 py-4 font-medium">${stats.name}</td>
+                        <td class="border border-gray-200 px-6 py-4">${studentId}</td>
+                        <td class="border border-gray-200 px-6 py-4 text-center">
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-sm font-medium">${stats.present}</span>
+                        </td>
+                        <td class="border border-gray-200 px-6 py-4 text-center">
+                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-sm font-medium">${stats.absent}</span>
+                        </td>
+                        <td class="border border-gray-200 px-6 py-4 text-center">
+                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-sm font-medium">${stats.late}</span>
+                        </td>
+                        <td class="border border-gray-200 px-6 py-4 text-center">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-sm font-medium">${stats.excused}</span>
+                        </td>
+                        <td class="border border-gray-200 px-6 py-4 text-center">
+                            <div class="flex items-center justify-center">
+                                <div class="w-16 bg-gray-200 rounded-full h-2 mr-2">
+                                    <div class="bg-blue-600 h-2 rounded-full progress-bar" style="width: ${attendancePercentage}%"></div>
+                                </div>
+                                <span class="font-semibold">${attendancePercentage}%</span>
+                            </div>
+                        </td>
+                        <td class="border border-gray-200 px-6 py-4 text-center">
+                            <span class="px-3 py-1 rounded-full text-sm font-medium ${statusClass}">${statusText}</span>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            html += '</tbody></table></div>';
+            showTeacherContent(html);
+        }
+
+        function showPerformanceAnalysis() {
+            const studentData = allData.filter(item => item.type === 'student_data');
+            const performanceStats = {};
+            
+            studentData.forEach(record => {
+                if (!performanceStats[record.student_id]) {
+                    performanceStats[record.student_id] = {
+                        name: record.student_name,
+                        subjects: {},
+                        totalMarks: 0,
+                        totalPossible: 0,
+                        subjectCount: 0
+                    };
+                }
+                
+                const stats = performanceStats[record.student_id];
+                stats.subjects[record.subjects] = {
+                    marks: record.marks,
+                    total: record.total_marks,
+                    percentage: Math.round((record.marks / record.total_marks) * 100)
+                };
+                stats.totalMarks += record.marks;
+                stats.totalPossible += record.total_marks;
+                stats.subjectCount++;
+            });
+
+            let html = `
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-purple-800 mb-4 flex items-center">
+                        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                        </svg>
+                        Detailed Performance Analysis
+                    </h3>
+                </div>
+                
+                <div class="space-y-6">
+            `;
+            
+            Object.keys(performanceStats).forEach(studentId => {
+                const stats = performanceStats[studentId];
+                const overallPercentage = Math.round((stats.totalMarks / stats.totalPossible) * 100);
+                const gradeClass = overallPercentage >= 80 ? 'from-green-500 to-emerald-500' :
+                                 overallPercentage >= 60 ? 'from-blue-500 to-indigo-500' :
+                                 overallPercentage >= 40 ? 'from-yellow-500 to-orange-500' : 'from-red-500 to-pink-500';
+                
+                html += `
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-800">${stats.name}</h4>
+                                <p class="text-gray-600">Student ID: ${studentId}</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="bg-gradient-to-r ${gradeClass} text-white px-4 py-2 rounded-lg">
+                                    <div class="text-2xl font-bold">${overallPercentage}%</div>
+                                    <div class="text-sm opacity-90">Overall</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                `;
+                
+                Object.keys(stats.subjects).forEach(subject => {
+                    const subjectData = stats.subjects[subject];
+                    const subjectGrade = subjectData.percentage >= 80 ? 'A' :
+                                        subjectData.percentage >= 60 ? 'B' :
+                                        subjectData.percentage >= 40 ? 'C' : 'F';
+                    const subjectColor = subjectData.percentage >= 80 ? 'text-green-600 bg-green-50' :
+                                        subjectData.percentage >= 60 ? 'text-blue-600 bg-blue-50' :
+                                        subjectData.percentage >= 40 ? 'text-yellow-600 bg-yellow-50' : 'text-red-600 bg-red-50';
+                    
+                    html += `
+                        <div class="border rounded-lg p-4 ${subjectColor}">
+                            <div class="font-semibold text-sm mb-2">${subject}</div>
+                            <div class="text-2xl font-bold mb-1">${subjectData.marks}/${subjectData.total}</div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">${subjectData.percentage}%</span>
+                                <span class="font-bold text-lg">Grade ${subjectGrade}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += `
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            showTeacherContent(html);
+        }
+
+        function showAttendanceAlerts() {
+            const studentData = allData.filter(item => item.type === 'student_data');
+            const attendanceIssues = [];
+            
+            // Group by student and calculate attendance percentage
+            const studentAttendance = {};
+            studentData.forEach(record => {
+                if (!studentAttendance[record.student_id]) {
+                    studentAttendance[record.student_id] = {
+                        name: record.student_name,
+                        present: 0,
+                        total: 0,
+                        subjects: {}
+                    };
+                }
+                
+                const student = studentAttendance[record.student_id];
+                if (!student.subjects[record.subjects]) {
+                    student.subjects[record.subjects] = { present: 0, total: 0 };
+                }
+                
+                student.total++;
+                student.subjects[record.subjects].total++;
+                
+                if (record.attendance === 'Present') {
+                    student.present++;
+                    student.subjects[record.subjects].present++;
+                }
+            });
+            
+            // Find students with attendance issues
+            Object.keys(studentAttendance).forEach(studentId => {
+                const student = studentAttendance[studentId];
+                const overallPercentage = Math.round((student.present / student.total) * 100);
+                
+                if (overallPercentage < 75) {
+                    attendanceIssues.push({
+                        studentId,
+                        name: student.name,
+                        percentage: overallPercentage,
+                        subjects: student.subjects
+                    });
+                }
+            });
+
+            let html = `
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-red-800 mb-4 flex items-center">
+                        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                        </svg>
+                        Attendance Alert System
+                    </h3>
+                    <div class="bg-gradient-to-r from-red-50 to-pink-50 rounded-lg p-4 mb-6">
+                        <p class="text-red-800 font-medium">Students with attendance below 75% threshold: ${attendanceIssues.length}</p>
+                    </div>
+                </div>
+            `;
+            
+            if (attendanceIssues.length === 0) {
+                html += `
+                    <div class="text-center py-12">
+                        <svg class="w-16 h-16 mx-auto mb-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <h3 class="text-xl font-semibold text-green-800 mb-2">Excellent Attendance!</h3>
+                        <p class="text-green-600">All students are maintaining good attendance records.</p>
+                    </div>
+                `;
+            } else {
+                html += '<div class="space-y-6">';
+                
+                attendanceIssues.forEach(student => {
+                    const alertLevel = student.percentage < 50 ? 'critical' : 'warning';
+                    const alertClass = alertLevel === 'critical' ? 'border-red-500 bg-red-50' : 'border-yellow-500 bg-yellow-50';
+                    const alertIcon = alertLevel === 'critical' ? 
+                        '<svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path></svg>' :
+                        '<svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>';
+                    
+                    html += `
+                        <div class="border-2 ${alertClass} rounded-xl p-6">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="flex items-center">
+                                    ${alertIcon}
+                                    <div class="ml-3">
+                                        <h4 class="text-lg font-bold text-gray-800">${student.name}</h4>
+                                        <p class="text-gray-600">Student ID: ${student.studentId}</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-2xl font-bold ${alertLevel === 'critical' ? 'text-red-600' : 'text-yellow-600'}">${student.percentage}%</div>
+                                    <div class="text-sm text-gray-600">Overall Attendance</div>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
+                    `;
+                    
+                    Object.keys(student.subjects).forEach(subject => {
+                        const subjectData = student.subjects[subject];
+                        const subjectPercentage = Math.round((subjectData.present / subjectData.total) * 100);
+                        const subjectClass = subjectPercentage < 50 ? 'bg-red-100 text-red-800' :
+                                           subjectPercentage < 75 ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800';
+                        
+                        html += `
+                            <div class="border rounded-lg p-3 ${subjectClass}">
+                                <div class="font-medium text-sm">${subject}</div>
+                                <div class="text-lg font-bold">${subjectPercentage}%</div>
+                                <div class="text-xs">${subjectData.present}/${subjectData.total} classes</div>
+                            </div>
+                        `;
+                    });
+                    
+                    html += `
+                            </div>
+                            <div class="mt-4 flex gap-2">
+                                <button onclick="sendAttendanceAlert('${student.studentId}', '${student.name}')" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                    Send Alert
+                                </button>
+                                <button onclick="scheduleParentMeeting('${student.studentId}', '${student.name}')" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                    Schedule Parent Meeting
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += '</div>';
+            }
+            
+            showTeacherContent(html);
+        }
+
+        function showPerformanceAlerts() {
+            const studentData = allData.filter(item => item.type === 'student_data');
+            const performanceIssues = [];
+            
+            // Group by student and calculate performance
+            const studentPerformance = {};
+            studentData.forEach(record => {
+                if (!studentPerformance[record.student_id]) {
+                    studentPerformance[record.student_id] = {
+                        name: record.student_name,
+                        subjects: {},
+                        totalMarks: 0,
+                        totalPossible: 0
+                    };
+                }
+                
+                const student = studentPerformance[record.student_id];
+                student.subjects[record.subjects] = {
+                    marks: record.marks,
+                    total: record.total_marks,
+                    percentage: Math.round((record.marks / record.total_marks) * 100)
+                };
+                student.totalMarks += record.marks;
+                student.totalPossible += record.total_marks;
+            });
+            
+            // Find students with performance issues
+            Object.keys(studentPerformance).forEach(studentId => {
+                const student = studentPerformance[studentId];
+                const overallPercentage = Math.round((student.totalMarks / student.totalPossible) * 100);
+                
+                if (overallPercentage < 60) {
+                    performanceIssues.push({
+                        studentId,
+                        name: student.name,
+                        percentage: overallPercentage,
+                        subjects: student.subjects
+                    });
+                }
+            });
+
+            let html = `
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-orange-800 mb-4 flex items-center">
+                        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"></path>
+                        </svg>
+                        Performance Alert System
+                    </h3>
+                    <div class="bg-gradient-to-r from-orange-50 to-red-50 rounded-lg p-4 mb-6">
+                        <p class="text-orange-800 font-medium">Students with performance below 60% threshold: ${performanceIssues.length}</p>
+                    </div>
+                </div>
+            `;
+            
+            if (performanceIssues.length === 0) {
+                html += `
+                    <div class="text-center py-12">
+                        <svg class="w-16 h-16 mx-auto mb-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <h3 class="text-xl font-semibold text-green-800 mb-2">Great Academic Performance!</h3>
+                        <p class="text-green-600">All students are performing well academically.</p>
+                    </div>
+                `;
+            } else {
+                html += '<div class="space-y-6">';
+                
+                performanceIssues.forEach(student => {
+                    const alertLevel = student.percentage < 40 ? 'critical' : 'warning';
+                    const alertClass = alertLevel === 'critical' ? 'border-red-500 bg-red-50' : 'border-orange-500 bg-orange-50';
+                    
+                    html += `
+                        <div class="border-2 ${alertClass} rounded-xl p-6">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <h4 class="text-lg font-bold text-gray-800">${student.name}</h4>
+                                    <p class="text-gray-600">Student ID: ${student.studentId}</p>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-2xl font-bold ${alertLevel === 'critical' ? 'text-red-600' : 'text-orange-600'}">${student.percentage}%</div>
+                                    <div class="text-sm text-gray-600">Overall Performance</div>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
+                    `;
+                    
+                    Object.keys(student.subjects).forEach(subject => {
+                        const subjectData = student.subjects[subject];
+                        const subjectClass = subjectData.percentage < 40 ? 'bg-red-100 text-red-800' :
+                                           subjectData.percentage < 60 ? 'bg-orange-100 text-orange-800' : 'bg-green-100 text-green-800';
+                        
+                        html += `
+                            <div class="border rounded-lg p-3 ${subjectClass}">
+                                <div class="font-medium text-sm">${subject}</div>
+                                <div class="text-lg font-bold">${subjectData.percentage}%</div>
+                                <div class="text-xs">${subjectData.marks}/${subjectData.total} marks</div>
+                            </div>
+                        `;
+                    });
+                    
+                    html += `
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="createStudyPlan('${student.studentId}', '${student.name}')" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                    Create Study Plan
+                                </button>
+                                <button onclick="assignTutor('${student.studentId}', '${student.name}')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                    Assign Tutor
+                                </button>
+                                <button onclick="openSuggestionModal('${student.studentId}', '${student.name}')" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                    Send Suggestion
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += '</div>';
+            }
+            
+            showTeacherContent(html);
+        }
+
+        function showRiskAssessment() {
+            const issues = allData.filter(item => item.type === 'issue');
+            const studentData = allData.filter(item => item.type === 'student_data');
+            
+            // Calculate comprehensive risk assessment - Issue-focused approach
+            const riskAssessment = {};
+            
+            // First, identify all students who have reported issues
+            issues.forEach(issue => {
+                if (!riskAssessment[issue.student_id]) {
+                    riskAssessment[issue.student_id] = {
+                        name: issue.student_name,
+                        riskFactors: [],
+                        riskScore: 0,
+                        issues: [],
+                        hasAcademicData: false
+                    };
+                }
+                riskAssessment[issue.student_id].issues.push(issue);
+            });
+            
+            // Add students with academic data (but prioritize those with issues)
+            studentData.forEach(record => {
+                if (!riskAssessment[record.student_id]) {
+                    riskAssessment[record.student_id] = {
+                        name: record.student_name,
+                        riskFactors: [],
+                        riskScore: 0,
+                        issues: [],
+                        hasAcademicData: true
+                    };
+                } else {
+                    riskAssessment[record.student_id].hasAcademicData = true;
+                }
+            });
+            
+            // Calculate risk for each student using the updated risk calculation
+            Object.keys(riskAssessment).forEach(studentId => {
+                const student = riskAssessment[studentId];
+                
+                // Get a sample academic record for risk calculation
+                const sampleRecord = studentData.find(record => record.student_id === studentId);
+                const marks = sampleRecord ? sampleRecord.marks : 75; // Default neutral score
+                const totalMarks = sampleRecord ? sampleRecord.total_marks : 100;
+                const attendance = sampleRecord ? sampleRecord.attendance : 'Present';
+                
+                const riskData = calculateAdvancedRisk(marks, totalMarks, attendance, studentId);
+                student.riskScore = riskData.score;
+                student.riskLevel = riskData.level;
+                student.riskFactors = riskData.factors;
+                student.issueCount = riskData.issueCount;
+            });
+
+            let html = `
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-purple-800 mb-4 flex items-center">
+                        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                        Issue-Based Risk Assessment
+                    </h3>
+                    <div class="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg p-4 mb-6">
+                        <p class="text-purple-800 font-medium">Risk assessment prioritizes student-reported issues and concerns over academic performance</p>
+                        <div class="grid md:grid-cols-3 gap-4 mt-3 text-sm">
+                            <div class="flex items-center">
+                                <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                                <span>High Risk: Health, Family, Financial, Personal issues</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                                <span>Medium Risk: Academic, Social issues or any reported concern</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
+                                <span>Low Risk: No reported issues</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+            `;
+            
+            // Sort by issue count first, then by risk score (prioritize students with issues)
+            const sortedStudents = Object.keys(riskAssessment)
+                .map(id => ({ id, ...riskAssessment[id] }))
+                .sort((a, b) => {
+                    // First sort by issue count (students with issues first)
+                    if (a.issueCount !== b.issueCount) {
+                        return b.issueCount - a.issueCount;
+                    }
+                    // Then by risk score
+                    return b.riskScore - a.riskScore;
+                });
+            
+            sortedStudents.forEach(student => {
+                const riskLevel = student.riskLevel;
+                const riskClass = riskLevel === 'High' ? 'risk-high' : 
+                                 riskLevel === 'Medium' ? 'risk-medium' : 'risk-low';
+                const riskColor = riskLevel === 'High' ? 'text-red-600' : 
+                                 riskLevel === 'Medium' ? 'text-yellow-600' : 'text-green-600';
+                
+                // Determine primary risk indicator
+                const primaryIndicator = student.issueCount > 0 ? 
+                    `${student.issueCount} Issue${student.issueCount > 1 ? 's' : ''} Reported` : 
+                    'No Issues Reported';
+                
+                html += `
+                    <div class="${riskClass} rounded-xl p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-800">${student.name}</h4>
+                                <p class="text-gray-600">Student ID: ${student.id}</p>
+                                <p class="text-sm ${student.issueCount > 0 ? 'text-orange-700 font-medium' : 'text-green-700'}">${primaryIndicator}</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold ${riskColor}">${riskLevel} Risk</div>
+                                <div class="text-sm text-gray-600">Score: ${student.riskScore}</div>
+                            </div>
+                        </div>
+                        
+                        ${student.issues.length > 0 ? `
+                            <div class="mb-4">
+                                <h5 class="font-semibold text-gray-700 mb-2 flex items-center">
+                                    <svg class="w-4 h-4 mr-1 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                                    </svg>
+                                    Reported Issues & Concerns:
+                                </h5>
+                                <div class="space-y-2">
+                                    ${student.issues.map(issue => {
+                                        const categoryColor = ['Health', 'Family', 'Financial', 'Personal'].includes(issue.issue_category) ? 
+                                            'bg-red-100 text-red-800' : 
+                                            ['Academic', 'Social'].includes(issue.issue_category) ? 
+                                            'bg-yellow-100 text-yellow-800' : 'bg-gray-100 text-gray-800';
+                                        
+                                        return `
+                                        <div class="bg-white bg-opacity-70 rounded-lg p-3 border-l-4 ${['Health', 'Family', 'Financial', 'Personal'].includes(issue.issue_category) ? 'border-red-500' : ['Academic', 'Social'].includes(issue.issue_category) ? 'border-yellow-500' : 'border-gray-500'}">
+                                            <div class="flex justify-between items-start">
+                                                <div class="flex-1">
+                                                    <div class="flex items-center mb-2">
+                                                        <span class="inline-block px-2 py-1 ${categoryColor} text-xs rounded-full font-medium mr-2">${issue.issue_category || 'General'}</span>
+                                                        <span class="text-xs text-gray-500">${new Date(issue.timestamp).toLocaleDateString()}</span>
+                                                    </div>
+                                                    <p class="text-sm text-gray-800">${issue.issue}</p>
+                                                </div>
+                                                <button onclick="openSuggestionModal('${student.id}', '${student.name}')" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-xs font-medium transition-colors ml-2">
+                                                    Respond
+                                                </button>
+                                            </div>
+                                        </div>
+                                    `;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        ` : `
+                            <div class="mb-4 bg-green-50 rounded-lg p-3">
+                                <div class="flex items-center text-green-700">
+                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span class="text-sm font-medium">No issues or concerns reported</span>
+                                </div>
+                            </div>
+                        `}
+                        
+                        ${student.riskFactors.length > 0 ? `
+                            <div class="mb-4">
+                                <h5 class="font-semibold text-gray-700 mb-2">Additional Risk Factors:</h5>
+                                <ul class="list-disc list-inside space-y-1 text-sm text-gray-600">
+                                    ${student.riskFactors.map(factor => `<li>${factor}</li>`).join('')}
+                                </ul>
+                            </div>
+                        ` : ''}
+                        
+                        <div class="flex gap-2">
+                            ${student.issueCount > 0 ? `
+                                <button onclick="createInterventionPlan('${student.id}', '${student.name}', '${riskLevel}')" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                    Create Intervention Plan
+                                </button>
+                                <button onclick="scheduleConsultation('${student.id}', '${student.name}')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                    Schedule Consultation
+                                </button>
+                            ` : `
+                                <button onclick="openSuggestionModal('${student.id}', '${student.name}')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                    Send Encouragement
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            if (sortedStudents.length === 0) {
+                html += `
+                    <div class="text-center py-12">
+                        <svg class="w-16 h-16 mx-auto mb-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <h3 class="text-xl font-semibold text-green-800 mb-2">No Risk Factors Detected</h3>
+                        <p class="text-green-600">All students are performing well with no significant risk factors.</p>
+                    </div>
+                `;
+            }
+            
+            html += '</div>';
+            showTeacherContent(html);
+        }
+
+        function showInterventions() {
+            const interventions = allData.filter(item => item.type === 'intervention');
+            
+            let html = `
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-indigo-800 mb-4 flex items-center">
+                        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                        Intervention Management
+                    </h3>
+                    <div class="flex gap-4 mb-6">
+                        <button onclick="createNewIntervention()" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 shadow-lg">
+                            Create New Intervention
+                        </button>
+                        <button onclick="viewInterventionTemplates()" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300">
+                            View Templates
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            if (interventions.length === 0) {
+                html += `
+                    <div class="text-center py-12">
+                        <svg class="w-16 h-16 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                        <h3 class="text-xl font-semibold text-gray-600 mb-2">No Active Interventions</h3>
+                        <p class="text-gray-500">Create intervention plans for students who need additional support.</p>
+                    </div>
+                `;
+            } else {
+                html += '<div class="space-y-6">';
+                
+                interventions.forEach(intervention => {
+                    const statusClass = intervention.intervention_status === 'Active' ? 'bg-green-100 text-green-800' :
+                                       intervention.intervention_status === 'Pending' ? 'bg-yellow-100 text-yellow-800' :
+                                       'bg-gray-100 text-gray-800';
+                    
+                    html += `
+                        <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h4 class="text-lg font-bold text-gray-800">${intervention.student_name}</h4>
+                                    <p class="text-gray-600">Student ID: ${intervention.student_id}</p>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-sm font-medium ${statusClass}">
+                                    ${intervention.intervention_status || 'Pending'}
+                                </span>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h5 class="font-semibold text-gray-700 mb-2">Intervention Plan:</h5>
+                                <p class="text-gray-600">${intervention.counselor_notes}</p>
+                            </div>
+                            
+                            <div class="text-sm text-gray-500 mb-4">
+                                Created: ${new Date(intervention.timestamp).toLocaleDateString()}
+                            </div>
+                            
+                            <div class="flex gap-2">
+                                <button onclick="updateIntervention('${intervention.id}')" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                    Update Status
+                                </button>
+                                <button onclick="viewInterventionDetails('${intervention.id}')" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += '</div>';
+            }
+            
+            showTeacherContent(html);
+        }
+
+        // Student Panel Functions
+        document.getElementById('view-details-btn').addEventListener('click', () => {
+            const studentName = document.getElementById('student-name').value;
+            const studentId = document.getElementById('student-id').value;
+            
+            if (!studentName || !studentId) {
+                showNotification('Please enter your name and ID', 'error');
+                return;
+            }
+
+            currentStudentId = studentId;
+            showStudentDetails(studentId, studentName);
+        });
+
+        document.getElementById('refresh-data-btn').addEventListener('click', () => {
+            const studentId = document.getElementById('student-id').value;
+            const studentName = document.getElementById('student-name').value;
+            
+            if (studentId && studentName) {
+                showStudentDetails(studentId, studentName);
+                updateStudentSuggestions();
+                updateStudentNotes();
+                showNotification('Data refreshed successfully!', 'success');
+            }
+        });
+
+        document.getElementById('submit-issue').addEventListener('click', async () => {
+            const studentName = document.getElementById('student-name').value;
+            const studentId = document.getElementById('student-id').value;
+            const issue = document.getElementById('student-issue').value;
+            const category = document.getElementById('issue-category').value;
+            const customCategory = document.getElementById('custom-issue-category').value;
+
+            if (!studentName || !studentId || !issue || !category) {
+                showNotification('Please fill in all fields including issue category', 'error');
+                return;
+            }
+
+            if (category === 'Custom' && !customCategory.trim()) {
+                showNotification('Please enter your custom issue category', 'error');
+                return;
+            }
+
+            if (allData.filter(item => item.type === 'issue').length >= 999) {
+                showNotification('Maximum limit of 999 issue reports reached.', 'error');
+                return;
+            }
+
+            const button = document.getElementById('submit-issue');
+            button.classList.add('loading');
+            button.innerHTML = '<span class="flex items-center"><svg class="animate-spin w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>Submitting...</span>';
+
+            const finalCategory = category === 'Custom' ? customCategory : category;
+            
+            const issueData = {
+                id: `issue_${studentId}_${Date.now()}`,
+                type: 'issue',
+                student_name: studentName,
+                student_id: studentId,
+                issue: issue,
+                issue_category: finalCategory,
+                timestamp: new Date().toISOString()
+            };
+
+            if (window.dataSdk) {
+                const result = await window.dataSdk.create(issueData);
+                if (result.isOk) {
+                    showNotification('Issue submitted successfully! Your teacher will respond soon.', 'success');
+                    document.getElementById('student-issue').value = '';
+                    document.getElementById('issue-category').value = '';
+                    document.getElementById('custom-issue-category').value = '';
+                    document.getElementById('custom-issue-input').classList.add('hidden');
+                } else {
+                    showNotification('Failed to submit issue', 'error');
+                }
+            }
+
+            resetButton(button, 'Submit Issue Report');
+        });
+
+        // Toggle custom issue input
+        function toggleCustomIssue() {
+            const category = document.getElementById('issue-category').value;
+            const customInput = document.getElementById('custom-issue-input');
+            
+            if (category === 'Custom') {
+                customInput.classList.remove('hidden');
+                document.getElementById('custom-issue-category').focus();
+            } else {
+                customInput.classList.add('hidden');
+                document.getElementById('custom-issue-category').value = '';
+            }
+        }
+
+        // Enhanced student details display
+        function showStudentDetails(studentId, studentName) {
+            const studentData = allData.filter(item => item.type === 'student_data' && item.student_id === studentId);
+            
+            if (studentData.length === 0) {
+                showStudentContent(`
+                    <div class="text-center py-12">
+                        <svg class="w-16 h-16 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                        </svg>
+                        <h3 class="text-xl font-semibold text-gray-600 mb-2">No Academic Data Found</h3>
+                        <p class="text-gray-500">No academic records found for Student ID: ${studentId}</p>
+                        <p class="text-sm text-gray-400 mt-2">Please check with your teacher if this seems incorrect.</p>
+                    </div>
+                `);
+                return;
+            }
+
+            // Calculate overall statistics
+            const totalMarks = studentData.reduce((sum, record) => sum + record.marks, 0);
+            const totalPossible = studentData.reduce((sum, record) => sum + record.total_marks, 0);
+            const overallPercentage = Math.round((totalMarks / totalPossible) * 100);
+            const presentCount = studentData.filter(record => record.attendance === 'Present').length;
+            const attendancePercentage = Math.round((presentCount / studentData.length) * 100);
+            
+            // Determine overall grade and status
+            const overallGrade = overallPercentage >= 90 ? 'A+' :
+                               overallPercentage >= 80 ? 'A' :
+                               overallPercentage >= 70 ? 'B' :
+                               overallPercentage >= 60 ? 'C' :
+                               overallPercentage >= 50 ? 'D' : 'F';
+            
+            const performanceStatus = overallPercentage >= 80 ? 'Excellent' :
+                                    overallPercentage >= 60 ? 'Good' :
+                                    overallPercentage >= 40 ? 'Needs Improvement' : 'Critical';
+            
+            const statusColor = overallPercentage >= 80 ? 'text-green-600 bg-green-50' :
+                              overallPercentage >= 60 ? 'text-blue-600 bg-blue-50' :
+                              overallPercentage >= 40 ? 'text-yellow-600 bg-yellow-50' : 'text-red-600 bg-red-50';
+
+            let html = `
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold text-green-800 mb-6 flex items-center">
+                        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                        Academic Profile: ${studentName}
+                    </h3>
+                    
+                    <!-- Overall Performance Summary -->
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 text-center">
+                            <div class="text-3xl font-bold text-blue-600 mb-2">${overallPercentage}%</div>
+                            <div class="text-blue-800 font-semibold">Overall Performance</div>
+                            <div class="text-2xl font-bold text-blue-900 mt-2">Grade ${overallGrade}</div>
+                        </div>
+                        <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-6 text-center">
+                            <div class="text-3xl font-bold text-green-600 mb-2">${attendancePercentage}%</div>
+                            <div class="text-green-800 font-semibold">Attendance Rate</div>
+                            <div class="text-sm text-green-700 mt-2">${presentCount}/${studentData.length} classes attended</div>
+                        </div>
+                        <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-6 text-center">
+                            <div class="text-lg font-bold text-purple-600 mb-2">${performanceStatus}</div>
+                            <div class="text-purple-800 font-semibold">Academic Status</div>
+                            <div class="mt-2">
+                                <span class="px-3 py-1 rounded-full text-sm font-medium ${statusColor}">
+                                    ${performanceStatus}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Detailed Subject Performance -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                            <svg class="w-5 h-5 mr-2 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                            Subject-wise Performance
+                        </h4>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            `;
+            
+            studentData.forEach(data => {
+                const percentage = Math.round((data.marks / data.total_marks) * 100);
+                const grade = percentage >= 90 ? 'A+' :
+                             percentage >= 80 ? 'A' :
+                             percentage >= 70 ? 'B' :
+                             percentage >= 60 ? 'C' :
+                             percentage >= 50 ? 'D' : 'F';
+                
+                const subjectColor = percentage >= 80 ? 'from-green-500 to-emerald-500' :
+                                   percentage >= 60 ? 'from-blue-500 to-indigo-500' :
+                                   percentage >= 40 ? 'from-yellow-500 to-orange-500' : 'from-red-500 to-pink-500';
+                
+                const attendanceIcon = data.attendance === 'Present' ? 
+                    '<svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>' :
+                    '<svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>';
+                
+                html += `
+                    <div class="border rounded-xl p-4 bg-gradient-to-br from-gray-50 to-white hover:shadow-md transition-shadow">
+                        <div class="flex justify-between items-start mb-3">
+                            <h5 class="font-bold text-gray-800">${data.subjects}</h5>
+                            <div class="flex items-center">
+                                ${attendanceIcon}
+                                <span class="ml-1 text-xs text-gray-600">${data.attendance}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-sm text-gray-600">Score</span>
+                                <span class="font-semibold">${data.marks}/${data.total_marks}</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r ${subjectColor} h-2 rounded-full progress-bar" style="width: ${percentage}%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-gray-800">${percentage}%</span>
+                            <span class="bg-gradient-to-r ${subjectColor} text-white px-2 py-1 rounded-full text-sm font-bold">
+                                Grade ${grade}
+                            </span>
+                        </div>
+                        
+                        ${data.remarks ? `
+                            <div class="mt-2 p-2 bg-blue-50 rounded-lg">
+                                <p class="text-xs text-blue-800">${data.remarks}</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+            
+            html += `
+                        </div>
+                    </div>
+                    
+                    <!-- Performance Insights -->
+                    <div class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-6">
+                        <h4 class="text-lg font-bold text-indigo-800 mb-3 flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                            Performance Insights
+                        </h4>
+                        <div class="grid md:grid-cols-2 gap-4 text-sm mb-4">
+                            <div>
+                                <p class="text-indigo-700"><strong>Strongest Subject:</strong> ${getBestSubject(studentData)}</p>
+                                <p class="text-indigo-700"><strong>Total Subjects:</strong> ${studentData.length}</p>
+                            </div>
+                            <div>
+                                <p class="text-indigo-700"><strong>Average Score:</strong> ${overallPercentage}%</p>
+                                <p class="text-indigo-700"><strong>Class Attendance:</strong> ${attendancePercentage}%</p>
+                            </div>
+                        </div>
+                        
+                        <!-- All Subjects Performance List -->
+                        <div class="bg-white bg-opacity-50 rounded-lg p-4">
+                            <h5 class="font-semibold text-indigo-800 mb-3">All Subjects Performance:</h5>
+                            <div class="grid md:grid-cols-2 gap-2">
+                                ${studentData.map(data => {
+                                    const percentage = Math.round((data.marks / data.total_marks) * 100);
+                                    const grade = percentage >= 90 ? 'A+' :
+                                                 percentage >= 80 ? 'A' :
+                                                 percentage >= 70 ? 'B' :
+                                                 percentage >= 60 ? 'C' :
+                                                 percentage >= 50 ? 'D' : 'F';
+                                    const gradeColor = percentage >= 80 ? 'text-green-700' :
+                                                      percentage >= 60 ? 'text-blue-700' :
+                                                      percentage >= 40 ? 'text-yellow-700' : 'text-red-700';
+                                    
+                                    return `
+                                        <div class="flex justify-between items-center py-1 px-2 bg-indigo-50 rounded text-sm">
+                                            <span class="font-medium text-indigo-800">${data.subjects}:</span>
+                                            <span class="${gradeColor} font-semibold">${percentage}% (${grade})</span>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            showStudentContent(html);
+        }
+
+        function getBestSubject(studentData) {
+            if (studentData.length === 0) return 'N/A';
+            
+            let bestSubject = studentData[0];
+            let bestPercentage = (bestSubject.marks / bestSubject.total_marks) * 100;
+            
+            studentData.forEach(data => {
+                const percentage = (data.marks / data.total_marks) * 100;
+                if (percentage > bestPercentage) {
+                    bestPercentage = percentage;
+                    bestSubject = data;
+                }
+            });
+            
+            return `${bestSubject.subjects} (${Math.round(bestPercentage)}%)`;
+        }
+
+        // Communication functions
+        document.getElementById('send-note-btn').addEventListener('click', () => {
+            document.getElementById('note-modal').classList.remove('hidden');
+            document.getElementById('note-modal').classList.add('flex');
+        });
+
+        document.getElementById('cancel-note').addEventListener('click', () => {
+            closeNoteModal();
+        });
+
+        document.getElementById('send-note').addEventListener('click', async () => {
+            const noteContent = document.getElementById('note-content').value;
+            const noteCategory = document.getElementById('note-category').value;
+            
+            if (!noteContent.trim()) {
+                showNotification('Please enter an announcement', 'error');
+                return;
+            }
+
+            if (allData.filter(item => item.type === 'note').length >= 999) {
+                showNotification('Maximum limit of 999 announcements reached.', 'error');
+                return;
+            }
+
+            const button = document.getElementById('send-note');
+            button.classList.add('loading');
+            button.textContent = 'Sending...';
+
+            const noteData = {
+                id: `note_${Date.now()}`,
+                type: 'note',
+                notes: noteContent,
+                note_category: noteCategory,
+                timestamp: new Date().toISOString()
+            };
+
+            if (window.dataSdk) {
+                const result = await window.dataSdk.create(noteData);
+                if (result.isOk) {
+                    showNotification('Announcement sent to all students!', 'success');
+                    closeNoteModal();
+                } else {
+                    showNotification('Failed to send announcement', 'error');
+                }
+            }
+
+            button.classList.remove('loading');
+            button.textContent = 'Send Announcement';
+        });
+
+        function closeNoteModal() {
+            document.getElementById('note-modal').classList.add('hidden');
+            document.getElementById('note-modal').classList.remove('flex');
+            document.getElementById('note-content').value = '';
+            document.getElementById('note-category').value = 'General';
+        }
+
+        // Suggestion modal functions
+        function openSuggestionModal(studentId, studentName) {
+            currentSuggestionTarget = { studentId, studentName };
+            document.getElementById('suggestion-student-info').textContent = `${studentName} (ID: ${studentId})`;
+            document.getElementById('suggestion-modal').classList.remove('hidden');
+            document.getElementById('suggestion-modal').classList.add('flex');
+        }
+
+        document.getElementById('cancel-suggestion').addEventListener('click', () => {
+            closeSuggestionModal();
+        });
+
+        document.getElementById('send-suggestion').addEventListener('click', async () => {
+            if (!currentSuggestionTarget) return;
+            
+            const suggestionContent = document.getElementById('suggestion-content').value;
+            const suggestionType = document.getElementById('suggestion-type').value;
+            
+            if (!suggestionContent.trim()) {
+                showNotification('Please enter a suggestion', 'error');
+                return;
+            }
+
+            if (allData.filter(item => item.type === 'suggestion').length >= 999) {
+                showNotification('Maximum limit of 999 suggestions reached.', 'error');
+                return;
+            }
+
+            const button = document.getElementById('send-suggestion');
+            button.classList.add('loading');
+            button.textContent = 'Sending...';
+
+            const suggestionData = {
+                id: `suggestion_${currentSuggestionTarget.studentId}_${Date.now()}`,
+                type: 'suggestion',
+                student_id: currentSuggestionTarget.studentId,
+                student_name: currentSuggestionTarget.studentName,
+                suggestion: suggestionContent,
+                suggestion_type: suggestionType,
+                timestamp: new Date().toISOString()
+            };
+
+            if (window.dataSdk) {
+                const result = await window.dataSdk.create(suggestionData);
+                if (result.isOk) {
+                    showNotification('Suggestion sent successfully!', 'success');
+                    closeSuggestionModal();
+                } else {
+                    showNotification('Failed to send suggestion', 'error');
+                }
+            }
+
+            button.classList.remove('loading');
+            button.textContent = 'Send Suggestion';
+        });
+
+        function closeSuggestionModal() {
+            document.getElementById('suggestion-modal').classList.add('hidden');
+            document.getElementById('suggestion-modal').classList.remove('flex');
+            document.getElementById('suggestion-content').value = '';
+            document.getElementById('suggestion-type').value = 'Academic';
+            currentSuggestionTarget = null;
+        }
+
+        // Update functions
+        function updateDashboardStats() {
+            const studentData = allData.filter(item => item.type === 'student_data');
+            const uniqueStudents = [...new Set(studentData.map(item => item.student_id))];
+            
+            // Calculate risk distribution
+            const riskCounts = { High: 0, Medium: 0, Low: 0 };
+            uniqueStudents.forEach(studentId => {
+                const studentRecords = studentData.filter(record => record.student_id === studentId);
+                if (studentRecords.length > 0) {
+                    const riskData = calculateAdvancedRisk(
+                        studentRecords[0].marks,
+                        studentRecords[0].total_marks,
+                        studentRecords[0].attendance,
+                        studentId
+                    );
+                    riskCounts[riskData.level]++;
+                }
+            });
+            
+            document.getElementById('total-students').textContent = uniqueStudents.length;
+            document.getElementById('high-risk-count').textContent = riskCounts.High;
+            document.getElementById('medium-risk-count').textContent = riskCounts.Medium;
+            document.getElementById('low-risk-count').textContent = riskCounts.Low;
+        }
+
+        function updateStudentSuggestions() {
+            const studentId = document.getElementById('student-id').value;
+            if (!studentId) return;
+
+            const suggestions = allData.filter(item => item.type === 'suggestion' && item.student_id === studentId);
+            const suggestionsDiv = document.getElementById('student-suggestions');
+            
+            if (suggestions.length === 0) {
+                suggestionsDiv.innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        <svg class="w-12 h-12 mx-auto mb-3 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                        <p>No personalized suggestions yet.</p>
+                        <p class="text-sm mt-1">Your teachers will provide guidance based on your academic progress.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            suggestions.forEach(suggestion => {
+                const typeColor = suggestion.suggestion_type === 'Academic' ? 'bg-blue-50 border-blue-200' :
+                                suggestion.suggestion_type === 'Counseling' ? 'bg-purple-50 border-purple-200' :
+                                suggestion.suggestion_type === 'Resources' ? 'bg-green-50 border-green-200' :
+                                suggestion.suggestion_type === 'Intervention' ? 'bg-orange-50 border-orange-200' :
+                                'bg-yellow-50 border-yellow-200';
+                
+                const typeIcon = suggestion.suggestion_type === 'Academic' ? '📚' :
+                               suggestion.suggestion_type === 'Counseling' ? '🧠' :
+                               suggestion.suggestion_type === 'Resources' ? '📖' :
+                               suggestion.suggestion_type === 'Intervention' ? '🎯' : '💡';
+                
+                html += `
+                    <div class="border-2 ${typeColor} rounded-xl p-4 mb-3 card-hover">
+                        <div class="flex items-start justify-between mb-2">
+                            <div class="flex items-center">
+                                <span class="text-lg mr-2">${typeIcon}</span>
+                                <span class="font-semibold text-sm text-gray-700">${suggestion.suggestion_type || 'General'} Support</span>
+                            </div>
+                            <span class="text-xs text-gray-500">${new Date(suggestion.timestamp).toLocaleDateString()}</span>
+                        </div>
+                        <p class="text-gray-800 leading-relaxed">${suggestion.suggestion}</p>
+                    </div>
+                `;
+            });
+            suggestionsDiv.innerHTML = html;
+        }
+
+        function updateStudentNotes() {
+            const notes = allData.filter(item => item.type === 'note');
+            const notesDiv = document.getElementById('student-notes');
+            
+            if (notes.length === 0) {
+                notesDiv.innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        <svg class="w-12 h-12 mx-auto mb-3 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path>
+                        </svg>
+                        <p>No announcements yet.</p>
+                        <p class="text-sm mt-1">Important updates and notifications will appear here.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            notes.forEach(note => {
+                const categoryColor = note.note_category === 'Academic' ? 'bg-blue-50 border-blue-200' :
+                                    note.note_category === 'Event' ? 'bg-purple-50 border-purple-200' :
+                                    note.note_category === 'Holiday' ? 'bg-green-50 border-green-200' :
+                                    note.note_category === 'Exam' ? 'bg-red-50 border-red-200' :
+                                    note.note_category === 'Emergency' ? 'bg-red-100 border-red-300' :
+                                    'bg-gray-50 border-gray-200';
+                
+                const categoryIcon = note.note_category === 'Academic' ? '📚' :
+                                   note.note_category === 'Event' ? '🎉' :
+                                   note.note_category === 'Holiday' ? '🏖️' :
+                                   note.note_category === 'Exam' ? '📝' :
+                                   note.note_category === 'Emergency' ? '🚨' : '📢';
+                
+                html += `
+                    <div class="border-2 ${categoryColor} rounded-xl p-4 mb-3 card-hover">
+                        <div class="flex items-start justify-between mb-2">
+                            <div class="flex items-center">
+                                <span class="text-lg mr-2">${categoryIcon}</span>
+                                <span class="font-semibold text-sm text-gray-700">${note.note_category || 'General'} Announcement</span>
+                            </div>
+                            <span class="text-xs text-gray-500">${new Date(note.timestamp).toLocaleDateString()}</span>
+                        </div>
+                        <p class="text-gray-800 leading-relaxed">${note.notes}</p>
+                    </div>
+                `;
+            });
+            notesDiv.innerHTML = html;
+        }
+
+        // Analytics and Charts
+        function updateAnalytics() {
+            updateCriticalAlerts();
+            updateInterventionNeeded();
+            updateSuccessStories();
+        }
+
+        function updateCriticalAlerts() {
+            const studentData = allData.filter(item => item.type === 'student_data');
+            const criticalStudents = [];
+            
+            const studentPerformance = {};
+            studentData.forEach(record => {
+                if (!studentPerformance[record.student_id]) {
+                    studentPerformance[record.student_id] = {
+                        name: record.student_name,
+                        totalMarks: 0,
+                        totalPossible: 0,
+                        absentCount: 0,
+                        totalClasses: 0
+                    };
+                }
+                
+                const student = studentPerformance[record.student_id];
+                student.totalMarks += record.marks;
+                student.totalPossible += record.total_marks;
+                student.totalClasses++;
+                
+                if (record.attendance === 'Absent') {
+                    student.absentCount++;
+                }
+            });
+            
+            Object.keys(studentPerformance).forEach(studentId => {
+                const student = studentPerformance[studentId];
+                const percentage = (student.totalMarks / student.totalPossible) * 100;
+                const attendancePercentage = ((student.totalClasses - student.absentCount) / student.totalClasses) * 100;
+                
+                if (percentage < 40 || attendancePercentage < 50) {
+                    criticalStudents.push({
+                        name: student.name,
+                        id: studentId,
+                        performance: Math.round(percentage),
+                        attendance: Math.round(attendancePercentage)
+                    });
+                }
+            });
+            
+            const alertsDiv = document.getElementById('critical-alerts');
+            if (criticalStudents.length === 0) {
+                alertsDiv.innerHTML = '<p class="text-gray-500 text-sm">No critical alerts</p>';
+            } else {
+                let html = '';
+                criticalStudents.forEach(student => {
+                    html += `
+                        <div class="bg-white bg-opacity-50 rounded-lg p-2 text-xs">
+                            <div class="font-medium">${student.name}</div>
+                            <div class="text-red-600">Performance: ${student.performance}% | Attendance: ${student.attendance}%</div>
+                        </div>
+                    `;
+                });
+                alertsDiv.innerHTML = html;
+            }
+        }
+
+        function updateInterventionNeeded() {
+            const issues = allData.filter(item => item.type === 'issue');
+            const interventionDiv = document.getElementById('intervention-needed');
+            
+            if (issues.length === 0) {
+                interventionDiv.innerHTML = '<p class="text-gray-500 text-sm">No interventions needed</p>';
+            } else {
+                let html = '';
+                issues.slice(0, 3).forEach(issue => {
+                    html += `
+                        <div class="bg-white bg-opacity-50 rounded-lg p-2 text-xs">
+                            <div class="font-medium">${issue.student_name}</div>
+                            <div class="text-yellow-700">${issue.issue_category || 'General'}: ${issue.issue.substring(0, 50)}...</div>
+                        </div>
+                    `;
+                });
+                interventionDiv.innerHTML = html;
+            }
+        }
+
+        function updateSuccessStories() {
+            const studentData = allData.filter(item => item.type === 'student_data');
+            const successStudents = [];
+            
+            const studentPerformance = {};
+            studentData.forEach(record => {
+                if (!studentPerformance[record.student_id]) {
+                    studentPerformance[record.student_id] = {
+                        name: record.student_name,
+                        totalMarks: 0,
+                        totalPossible: 0,
+                        presentCount: 0,
+                        totalClasses: 0
+                    };
+                }
+                
+                const student = studentPerformance[record.student_id];
+                student.totalMarks += record.marks;
+                student.totalPossible += record.total_marks;
+                student.totalClasses++;
+                
+                if (record.attendance === 'Present') {
+                    student.presentCount++;
+                }
+            });
+            
+            Object.keys(studentPerformance).forEach(studentId => {
+                const student = studentPerformance[studentId];
+                const percentage = (student.totalMarks / student.totalPossible) * 100;
+                const attendancePercentage = (student.presentCount / student.totalClasses) * 100;
+                
+                if (percentage >= 85 && attendancePercentage >= 90) {
+                    successStudents.push({
+                        name: student.name,
+                        performance: Math.round(percentage),
+                        attendance: Math.round(attendancePercentage)
+                    });
+                }
+            });
+            
+            const successDiv = document.getElementById('success-stories');
+            if (successStudents.length === 0) {
+                successDiv.innerHTML = '<p class="text-gray-500 text-sm">No success stories yet</p>';
+            } else {
+                let html = '';
+                successStudents.slice(0, 3).forEach(student => {
+                    html += `
+                        <div class="bg-white bg-opacity-50 rounded-lg p-2 text-xs">
+                            <div class="font-medium">${student.name}</div>
+                            <div class="text-green-700">Excellent: ${student.performance}% performance, ${student.attendance}% attendance</div>
+                        </div>
+                    `;
+                });
+                successDiv.innerHTML = html;
+            }
+        }
+
+        // Chart initialization
+        function initializeCharts() {
+            initializeRiskChart();
+            initializePerformanceChart();
+        }
+
+        function initializeRiskChart() {
+            const ctx = document.getElementById('riskChart');
+            if (!ctx) return;
+            
+            const studentData = allData.filter(item => item.type === 'student_data');
+            const uniqueStudents = [...new Set(studentData.map(item => item.student_id))];
+            
+            const riskCounts = { High: 0, Medium: 0, Low: 0 };
+            uniqueStudents.forEach(studentId => {
+                const studentRecords = studentData.filter(record => record.student_id === studentId);
+                if (studentRecords.length > 0) {
+                    const riskData = calculateAdvancedRisk(
+                        studentRecords[0].marks,
+                        studentRecords[0].total_marks,
+                        studentRecords[0].attendance,
+                        studentId
+                    );
+                    riskCounts[riskData.level]++;
+                }
+            });
+            
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['High Risk', 'Medium Risk', 'Low Risk'],
+                    datasets: [{
+                        data: [riskCounts.High, riskCounts.Medium, riskCounts.Low],
+                        backgroundColor: ['#dc2626', '#d97706', '#16a34a'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        function initializePerformanceChart() {
+            const ctx = document.getElementById('performanceChart');
+            if (!ctx) return;
+            
+            const studentData = allData.filter(item => item.type === 'student_data');
+            const subjectPerformance = {};
+            
+            studentData.forEach(record => {
+                if (!subjectPerformance[record.subjects]) {
+                    subjectPerformance[record.subjects] = {
+                        totalMarks: 0,
+                        totalPossible: 0,
+                        count: 0
+                    };
+                }
+                
+                const subject = subjectPerformance[record.subjects];
+                subject.totalMarks += record.marks;
+                subject.totalPossible += record.total_marks;
+                subject.count++;
+            });
+            
+            const labels = Object.keys(subjectPerformance);
+            const data = labels.map(subject => {
+                const perf = subjectPerformance[subject];
+                return Math.round((perf.totalMarks / perf.totalPossible) * 100);
+            });
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Average Performance (%)',
+                        data: data,
+                        backgroundColor: 'rgba(59, 130, 246, 0.8)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+
+        // Utility functions
+        function showTeacherContent(html) {
+            document.getElementById('teacher-content-area').innerHTML = html;
+        }
+
+        function showStudentContent(html) {
+            document.getElementById('student-content').innerHTML = html;
+            document.getElementById('student-content-area').classList.remove('hidden');
+        }
+
+        function resetButton(button, originalText) {
+            button.classList.remove('loading');
+            button.innerHTML = originalText;
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 px-6 py-4 rounded-lg text-white z-50 notification shadow-lg ${type === 'success' ? 'bg-green-600' : 'bg-red-600'}`;
+            
+            const icon = type === 'success' ? 
+                '<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>' :
+                '<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path></svg>';
+            
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    ${icon}
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (document.body.contains(notification)) {
+                    document.body.removeChild(notification);
+                }
+            }, 5000);
+        }
+
+        // Placeholder functions for advanced features
+        function sendAttendanceAlert(studentId, studentName) {
+            showNotification(`Attendance alert sent to ${studentName}`, 'success');
+        }
+
+        function scheduleParentMeeting(studentId, studentName) {
+            showNotification(`Parent meeting scheduled for ${studentName}`, 'success');
+        }
+
+        function createStudyPlan(studentId, studentName) {
+            showNotification(`Study plan created for ${studentName}`, 'success');
+        }
+
+        function assignTutor(studentId, studentName) {
+            showNotification(`Tutor assigned to ${studentName}`, 'success');
+        }
+
+        function createInterventionPlan(studentId, studentName, riskLevel) {
+            showNotification(`${riskLevel} risk intervention plan created for ${studentName}`, 'success');
+        }
+
+        function scheduleConsultation(studentId, studentName) {
+            showNotification(`Consultation scheduled for ${studentName}`, 'success');
+        }
+
+        function createNewIntervention() {
+            showNotification('New intervention creation feature coming soon!', 'info');
+        }
+
+        function viewInterventionTemplates() {
+            showNotification('Intervention templates feature coming soon!', 'info');
+        }
+
+        function updateIntervention(interventionId) {
+            showNotification('Intervention updated successfully!', 'success');
+        }
+
+        function viewInterventionDetails(interventionId) {
+            showNotification('Viewing intervention details...', 'info');
+        }
+
+        // Initialize the application
+        initializeApp();
+
+        // Show teacher panel by default
+        document.getElementById('teacher-panel-btn').click();
+        
+        // Initialize first tab
+        document.querySelector('.tab-btn[data-tab="attendance-details"]').click();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'993b57a1f67dbcff',t:'MTc2MTMyODQ5Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
